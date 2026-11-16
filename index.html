@@ -22,6 +22,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.nav{pos
 </style>
 </head>
 <body>
+<audio id="site-soundtrack" src="Velvet_Steps_on_Satin_Floor.mp3" loop preload="auto"></audio>
+<button id="soundtrack-toggle" class="btn" type="button" aria-pressed="false" style="position:fixed;right:16px;bottom:16px;z-index:20;background:#111;border-color:#c8a85c88">♫ Soundtrack: OFF</button>
 <header class="nav"><a class="logo" href="#top"><b>J</b>ISUS <i>D</i>EV <span style="color:#777">/ MUSIC STUDIOS</span></a><nav class="links"><a href="#session">Megamix</a><a href="#music">Music</a><a href="#games">Games</a><a href="#about">About</a></nav></header>
 <main id="top">
 <section class="hero wrap">
@@ -66,6 +68,11 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({"&":"&am
 document.getElementById("mix-grid").innerHTML=mixes.map(function(m,i){var a='<button class="btn primary play" data-i="'+i+'">Play</button>';if(m.bandlab)a+='<a class="btn" href="'+esc(m.bandlab)+'" target="_blank" rel="noopener">BandLab</a>';if(m.video)a+='<a class="btn" href="'+encodeURI(m.video)+'" download>Download</a>';return '<article class="card"><div class="cover'+(m.notice?' notice '+(m.tone==='red'?'red':''):'')+'">'+(m.notice?'<strong>'+m.notice+'</strong>':'<img src="'+esc(m.cover)+'" alt="'+esc(m.title)+' cover"><button class="play" data-i="'+i+'" aria-label="Play">▶</button>')+(m.badge?'<span class="tag" style="position:absolute;top:10px;right:10px;background:#080808bb">'+m.badge+'</span>':'')+'</div><div class="body"><h3>'+esc(m.title)+'</h3><p>'+esc(m.desc)+'</p><div class="actions">'+(m.notice?'<span class="btn">In preparation</span>':a)+'</div></div></article>'}).join("");
 document.getElementById("game-list").innerHTML=games.map(function(g){return '<a class="card game" href="'+esc(g.url)+'"'+(g.url.indexOf("http")===0?' target="_blank" rel="noopener"':'')+'><div class="game-icon">'+g.icon+'</div><div><h3>'+esc(g.name)+'</h3><p>'+esc(g.tag)+'</p></div></a>'}).join("");
 var modal=document.getElementById("modal"),video=document.getElementById("m-video"),audio=document.getElementById("m-audio-el"),box=document.getElementById("m-audio"),art=document.getElementById("m-art");
+var soundtrack=document.getElementById("site-soundtrack"),soundBtn=document.getElementById("soundtrack-toggle"),soundEnabled=false,bgVolume=0.24,duckVolume=0.055;
+soundtrack.volume=bgVolume;
+soundBtn.addEventListener("click",function(){if(!soundEnabled){soundtrack.play().then(function(){soundEnabled=true;soundBtn.textContent="♫ Soundtrack: ON";soundBtn.setAttribute("aria-pressed","true")}).catch(function(){soundBtn.textContent="♫ Pulsa para activar";});}else{soundtrack.pause();soundEnabled=false;soundBtn.textContent="♫ Soundtrack: OFF";soundBtn.setAttribute("aria-pressed","false")}});
+function duckBackground(){if(soundEnabled)soundtrack.volume=duckVolume}function restoreBackground(){if(soundEnabled)soundtrack.volume=bgVolume}
+[video,audio].forEach(function(player){player.addEventListener("play",duckBackground);player.addEventListener("pause",restoreBackground);player.addEventListener("ended",restoreBackground)});
 function close(){modal.classList.remove("open");video.pause();video.removeAttribute("src");video.load();video.style.display="block";audio.pause();audio.removeAttribute("src");box.classList.remove("on")}
 function open(m){document.getElementById("m-title").textContent=m.title;document.getElementById("m-desc").textContent=m.desc;video.style.display="none";box.classList.remove("on");if(m.video){video.style.display="block";video.src=m.video;video.play().catch(function(){})}else if(m.audio){box.classList.add("on");art.src=m.cover;audio.src=m.audio;audio.play().catch(function(){})}modal.classList.add("open")}
 document.addEventListener("click",function(e){var p=e.target.closest(".play");if(p){open(mixes[+p.dataset.i]);return}if(e.target.closest("[data-close]")||e.target===modal)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
