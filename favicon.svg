@@ -1,33 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="eraBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d4454f"/>
-      <stop offset="50%" stop-color="#1a1e28"/>
-      <stop offset="100%" stop-color="#9b88e0"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211b10"/>
+      <stop offset=".52" stop-color="#090a0d"/>
+      <stop offset="1" stop-color="#26090e"/>
     </linearGradient>
-    <linearGradient id="jd" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ff8a90"/>
-      <stop offset="45%" stop-color="#e8eef6"/>
-      <stop offset="100%" stop-color="#b9a8f0"/>
+    <linearGradient id="j" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4dc9a"/>
+      <stop offset="1" stop-color="#b58a3d"/>
     </linearGradient>
-    <linearGradient id="jOnly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffb4b8"/>
-      <stop offset="100%" stop-color="#d4454f"/>
-    </linearGradient>
-    <linearGradient id="dOnly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d4ccf5"/>
-      <stop offset="100%" stop-color="#9b88e0"/>
+    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#9ca5b2"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0a0810"/>
-  <!-- three era bands -->
-  <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#eraBg)" opacity=".35"/>
-  <path d="M0 0h22v64H0z" fill="#d4454f" opacity=".25"/>
-  <path d="M42 0h22v64H42z" fill="#9b88e0" opacity=".28"/>
-  <!-- soft center silver -->
-  <circle cx="32" cy="32" r="22" fill="#c8d2e2" opacity=".12"/>
-  <!-- JD -->
-  <text x="32" y="46" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="32" font-weight="800" letter-spacing="-1.2">
-    <tspan fill="url(#jOnly)">J</tspan><tspan fill="url(#dOnly)">D</tspan>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M0 48 64 16" stroke="#b58a3d" stroke-opacity=".2" stroke-width="10"/>
+  <path d="M8 9h48" stroke="#d8bd7c" stroke-opacity=".65" stroke-width="1"/>
+  <path d="M8 55h48" stroke="#d83b48" stroke-opacity=".65" stroke-width="1"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="35" font-weight="700" letter-spacing="-3">
+    <tspan fill="url(#j)">J</tspan><tspan fill="url(#d)">D</tspan>
   </text>
+  <circle cx="53" cy="11" r="2" fill="#d83b48"/>
 </svg>
