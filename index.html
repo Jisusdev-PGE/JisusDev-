@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.nav{pos
 </style>
 </head>
 <body>
-<audio id="site-soundtrack" src="Velvet_Steps_on_Satin_Floor.mp3" loop preload="auto"></audio>
+<audio id="site-soundtrack" preload="auto"></audio>
 <button id="soundtrack-toggle" class="btn" type="button" aria-pressed="false" style="position:fixed;right:16px;bottom:16px;z-index:20;background:#111;border-color:#c8a85c88">♫ Soundtrack: OFF</button>
 <header class="nav"><a class="logo" href="#top"><b>J</b>ISUS <i>D</i>EV <span style="color:#777">/ MUSIC STUDIOS</span></a><nav class="links"><a href="#session">Megamix</a><a href="#music">Music</a><a href="#games">Games</a><a href="#about">About</a></nav></header>
 <main id="top">
@@ -69,8 +69,12 @@ document.getElementById("mix-grid").innerHTML=mixes.map(function(m,i){var a='<bu
 document.getElementById("game-list").innerHTML=games.map(function(g){return '<a class="card game" href="'+esc(g.url)+'"'+(g.url.indexOf("http")===0?' target="_blank" rel="noopener"':'')+'><div class="game-icon">'+g.icon+'</div><div><h3>'+esc(g.name)+'</h3><p>'+esc(g.tag)+'</p></div></a>'}).join("");
 var modal=document.getElementById("modal"),video=document.getElementById("m-video"),audio=document.getElementById("m-audio-el"),box=document.getElementById("m-audio"),art=document.getElementById("m-art");
 var soundtrack=document.getElementById("site-soundtrack"),soundBtn=document.getElementById("soundtrack-toggle"),soundEnabled=false,bgVolume=0.24,duckVolume=0.055;
-soundtrack.volume=bgVolume;
-soundBtn.addEventListener("click",function(){if(!soundEnabled){soundtrack.play().then(function(){soundEnabled=true;soundBtn.textContent="♫ Soundtrack: ON";soundBtn.setAttribute("aria-pressed","true")}).catch(function(){soundBtn.textContent="♫ Pulsa para activar";});}else{soundtrack.pause();soundEnabled=false;soundBtn.textContent="♫ Soundtrack: OFF";soundBtn.setAttribute("aria-pressed","false")}});
+var soundtrackTracks=["Velvet_Steps_on_Satin_Floor.mp3","Midnight_Velvet_Strut.mp3"],soundtrackIndex=0;
+soundtrack.volume=bgVolume;soundtrack.src=soundtrackTracks[soundtrackIndex];
+function soundtrackLabel(){return "♫ "+soundtrackTracks[soundtrackIndex].replace(".mp3","").replace(/_/g," ") }
+function playSoundtrack(){soundtrack.play().then(function(){soundEnabled=true;soundBtn.textContent=soundtrackLabel()+" · ON";soundBtn.setAttribute("aria-pressed","true")}).catch(function(){soundBtn.textContent="♫ Pulsa para activar";})}
+soundBtn.addEventListener("click",function(){if(!soundEnabled){playSoundtrack()}else{soundtrack.pause();soundEnabled=false;soundBtn.textContent="♫ Soundtrack: OFF";soundBtn.setAttribute("aria-pressed","false")}});
+soundtrack.addEventListener("ended",function(){if(!soundEnabled)return;soundtrackIndex=(soundtrackIndex+1)%soundtrackTracks.length;soundtrack.src=soundtrackTracks[soundtrackIndex];soundtrack.volume=bgVolume;soundtrackLabel();playSoundtrack()});
 function duckBackground(){if(soundEnabled)soundtrack.volume=duckVolume}function restoreBackground(){if(soundEnabled)soundtrack.volume=bgVolume}
 [video,audio].forEach(function(player){player.addEventListener("play",duckBackground);player.addEventListener("pause",restoreBackground);player.addEventListener("ended",restoreBackground)});
 function close(){modal.classList.remove("open");video.pause();video.removeAttribute("src");video.load();video.style.display="block";audio.pause();audio.removeAttribute("src");box.classList.remove("on")}
