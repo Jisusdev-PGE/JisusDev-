@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0908">
+<meta name="description" content="JisusDev Music Studios presenta Three Eras. One Groove. Una experiencia megamix inspirada en Dangerous, HIStory y Blood on the Dance Floor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Three Eras. One Groove. · JisusDev Music Studios">
+<meta property="og:description" content="Una experiencia megamix inspirada en Dangerous, HIStory y Blood on the Dance Floor. Remixes, música y juegos de JisusDev.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Three Eras. One Groove. · JisusDev Music Studios</title>
+<style>
+/* =========================================================
+   JisusDev Music Studios — "Vinyl" redesign
+   La página cambia de color según la era elegida:
+   Dangerous (dorado) · HIStory (plateado) · BOTDF (rojo)
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --bg:#0a0908;--bg2:#12100e;--ink:#f3eee6;--muted:#a39d94;--dim:#6f6a63;
+  --line:#ffffff1a;--line2:#ffffff30;
+  --gold:#d4b265;--silver:#d3d8e0;--red:#ff3b4a;
+  --accent:var(--gold);--accent-ink:#141008;--glow:#d4b26533;
+  --display:"Anton",Impact,"Arial Narrow Bold",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+body[data-era="history"]{--accent:var(--silver);--accent-ink:#0d0f13;--glow:#d3d8e02e}
+body[data-era="botdf"]{--accent:var(--red);--accent-ink:#fff;--glow:#ff3b4a30}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .6s}
+body.locked{overflow:hidden}
+/* film grain + spotlight */
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 50% at 70% 0%,var(--glow),transparent 70%),radial-gradient(40% 40% at 0% 100%,#ffffff08,transparent 70%);transition:background .8s}
+body:after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);padding:10px 14px;font-weight:800;font-size:12px}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.mono{font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.accent{color:var(--accent);transition:color .5s}
+
+/* ===== Ticker ===== */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--accent);color:var(--accent-ink);transition:background .5s,color .5s}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{padding:7px 0;font-size:10px;letter-spacing:.3em;font-weight:800;text-transform:uppercase;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ===== Nav ===== */
+.nav{position:sticky;top:0;z-index:20;background:#0a0908d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:12px;white-space:nowrap}
+.logo-disc{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 18%,#111 19% 30%,#1d1d1d 31% 34%,#111 35% 48%,#1d1d1d 49% 52%,#0b0b0b 53%);box-shadow:0 0 0 1px var(--line2);transition:background .5s}
+.logo small{color:var(--dim);font-weight:700}
+.links{display:flex;gap:26px}
+.links a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);position:relative;padding:4px 0;transition:color .2s}
+.links a:hover,.links a.active{color:var(--ink)}
+.links a.active:before{content:"";position:absolute;left:-12px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--accent)}
+
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:70px 0 60px;min-height:min(780px,calc(100vh - 92px))}
+.present{color:var(--muted)}
+.present b{color:var(--ink);font-weight:700}
+.hero h1{margin:22px 0 0;line-height:.86}
+.hero h1 .big{display:block;font-family:var(--display);font-weight:400;font-size:clamp(64px,11.5vw,170px);letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .script{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(54px,8.4vw,124px);color:var(--accent);letter-spacing:-.02em;margin-top:-.08em;transition:color .5s}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--muted)}
+.hero-copy{max-width:520px;color:var(--muted);font-size:16px;margin:22px 0 0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border:1px solid var(--line2);border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;transition:background .25s,color .25s,border-color .25s,transform .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.solid:hover{color:var(--accent-ink);filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+.btn.sm{padding:9px 14px;font-size:10px}
+.btn.ghost{cursor:default;color:var(--dim)}
+.btn.ghost:hover{border-color:var(--line2);color:var(--dim)}
+
+/* ===== Vinyl turntable ===== */
+.deck{position:relative;aspect-ratio:1;width:min(100%,480px);justify-self:center}
+.sleeve{position:absolute;inset:0 18% 18% 0;background:linear-gradient(150deg,#1b1813,#0c0b0a);border:1px solid var(--line2);box-shadow:0 40px 80px -40px #000;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:18px;padding:22px}
+.sleeve:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 20% 10%,var(--glow),transparent 70%);transition:background .6s}
+.sleeve>*{position:relative}
+.sleeve .s-top{display:flex;justify-content:space-between;color:var(--muted)}
+.sleeve .s-title{font-family:var(--display);font-size:clamp(26px,3.4vw,42px);max-width:55%;line-height:.9;text-transform:uppercase}
+.sleeve .s-title em{display:block;font-family:var(--serif);font-weight:400;text-transform:none;color:var(--accent);font-size:.8em;transition:color .5s}
+.record{position:absolute;right:0;bottom:0;width:82%;aspect-ratio:1;border-radius:50%;border:0;
+  background:
+    radial-gradient(circle,transparent 0 31%,#00000000 31%),
+    repeating-radial-gradient(circle,#141414 0 1.5px,#0c0c0c 1.5px 3px);
+  box-shadow:0 30px 60px -20px #000,inset 0 0 0 6px #070707,0 0 0 1px var(--line);
+  transition:transform .9s var(--ease)}
+.record:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#ffffff00,#ffffff14 8%,#ffffff00 16%,#ffffff00 50%,#ffffff10 58%,#ffffff00 66%)}
+.spin{position:absolute;inset:0;border-radius:50%;animation:spin 2.2s linear infinite;animation-play-state:paused}
+.playing .spin{animation-play-state:running}
+.label{position:absolute;inset:32%;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;transition:background .5s,color .5s}
+.label{overflow:hidden}
+.label img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.label.has-art img{display:block}
+.label.has-art .label-txt{display:none}
+.label b{font-family:var(--display);font-weight:400;font-size:clamp(18px,2.6vw,30px);line-height:1;letter-spacing:.04em}
+.label small{display:block;font-size:7px;letter-spacing:.22em;font-weight:800;text-transform:uppercase;margin-top:4px}
+.label:after{content:"";position:absolute;width:8%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px #0004}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deck:hover .record{transform:translateX(6px)}
+.record-hint{position:absolute;left:0;right:4%;bottom:-40px;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.record-hint #hint{overflow:hidden;text-overflow:ellipsis}
+.record-hint #v-time{color:var(--dim)}
+.v-prog{position:absolute;left:30%;right:4%;bottom:-50px;height:2px;background:var(--line)}
+.v-prog span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear,background .5s}
+.record-hint i{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:background .3s}
+.playing .record-hint i{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.arm{position:absolute;right:-2%;top:22%;width:6px;height:44%;background:linear-gradient(#cfcfcf,#7d7d7d);border-radius:3px;transform-origin:50% 0;transform:rotate(-8deg);transition:transform .8s var(--ease);box-shadow:0 10px 20px #0008}
+.arm:before{content:"";position:absolute;top:-12px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle,#999 0 30%,#3a3a3a 32%);box-shadow:0 0 0 1px #ffffff22}
+.arm:after{content:"";position:absolute;bottom:-14px;left:-5px;width:16px;height:22px;background:#2a2a2a;border:1px solid #555;border-radius:2px;transform:rotate(18deg)}
+.playing .arm{transform:rotate(20deg)}
+
+/* ===== Era switcher ===== */
+.eras{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eras .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.era-btn{position:relative;text-align:left;padding:28px 24px 26px;border-left:1px solid var(--line);transition:background .4s}
+.era-btn:last-child{border-right:1px solid var(--line)}
+.era-btn .yr{display:block;color:var(--dim);transition:color .3s}
+.era-btn strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(26px,3.6vw,48px);line-height:1;text-transform:uppercase;margin-top:10px;color:#5b5750;transition:color .4s}
+.era-btn .tg{display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--dim);margin-top:6px;transition:color .4s}
+.era-btn:before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.era-btn[data-era="dangerous"]{--c:var(--gold)}.era-btn[data-era="history"]{--c:var(--silver)}.era-btn[data-era="botdf"]{--c:var(--red)}
+.era-btn:hover strong{color:#8d877e}
+.era-btn[aria-pressed="true"]{background:linear-gradient(#ffffff08,transparent)}
+.era-btn[aria-pressed="true"]:before{transform:scaleX(1)}
+.era-btn[aria-pressed="true"] strong{color:var(--c)}
+.era-btn[aria-pressed="true"] .tg{color:var(--ink)}
+.era-btn[aria-pressed="true"] .yr{color:var(--c)}
+
+/* ===== Library strip (temas para el vinilo) ===== */
+.library{border-bottom:1px solid var(--line)}
+.lib-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.lib-head .lib-note{color:var(--dim)}
+.lib-grid{display:grid}
+.lib-btn{--c:var(--accent)}
+.lib-btn .lib-row{display:flex;align-items:center;gap:16px;margin-top:12px}
+.lib-btn img{width:62px;height:62px;flex:none;object-fit:cover;border-radius:50%;border:1px solid var(--line2);filter:grayscale(1) brightness(.6);transition:filter .4s}
+.lib-btn strong{font-size:clamp(20px,2.2vw,30px);margin-top:0}
+.lib-btn .tg{font-size:16px}
+.lib-btn:hover img,.lib-btn[aria-pressed="true"] img{filter:none}
+.lib-btn.is-playing img{animation:spin 3s linear infinite}
+.lib-btn .yr{display:flex;align-items:center;gap:10px}
+.lib-eq{display:none;align-items:end;gap:2px;height:10px}
+.lib-eq i{width:2px;height:100%;background:var(--accent);transform-origin:bottom;animation:eqb 1s ease-in-out infinite}
+.lib-eq i:nth-child(2){animation-delay:-.3s}.lib-eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.lib-btn.is-playing .lib-eq{display:inline-flex}
+
+/* ===== Sections ===== */
+.section{padding:100px 0 30px}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;margin-bottom:38px}
+.sec-num{font-family:var(--display);font-size:clamp(70px,10vw,130px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--line2);grid-row:span 2}
+.sec-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,78px);line-height:.95;text-transform:uppercase}
+.sec-head h2 em{font-family:var(--serif);text-transform:none;color:var(--accent);font-weight:400;transition:color .5s}
+.sec-head p{margin:0;color:var(--muted);max-width:560px}
+.sec-head .mono{display:block;margin-bottom:12px}
+
+/* Megamix — Side A card */
+.side{position:relative;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:clamp(26px,5vw,52px);border:1px solid var(--line2);background:linear-gradient(120deg,#16130f,#0d0c0b 55%,#16090b);overflow:hidden}
+.side:after{content:"";position:absolute;right:-140px;top:50%;width:420px;aspect-ratio:1;margin-top:-210px;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff07 0 1px,transparent 1px 7px);pointer-events:none}
+.side>*{position:relative;z-index:1}
+.status{display:inline-flex;align-items:center;gap:9px;color:var(--accent);transition:color .5s}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff3b4a88}70%{box-shadow:0 0 0 10px #ff3b4a00}100%{box-shadow:0 0 0 0 #ff3b4a00}}
+.side h3{font-family:var(--display);font-weight:400;font-size:clamp(38px,6vw,76px);line-height:.92;margin:16px 0;text-transform:uppercase}
+.side h3 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--accent);transition:color .5s}
+.side p{color:var(--muted);max-width:560px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.chip.g{color:var(--gold);border-color:#d4b26566}.chip.s{color:var(--silver);border-color:#d3d8e066}.chip.r{color:var(--red);border-color:#ff3b4a66}
+.side-badge{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-size:clamp(40px,5vw,64px);color:transparent;-webkit-text-stroke:1px var(--accent);letter-spacing:.06em;transition:-webkit-text-stroke-color .5s}
+
+/* Tracklist */
+.tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.track{display:grid;grid-template-columns:44px 84px 1fr auto auto;align-items:center;gap:20px;padding:16px 8px;border-bottom:1px solid var(--line);transition:background .25s}
+.track:hover{background:#ffffff06}
+.t-no{font-family:var(--display);font-size:24px;color:var(--dim);text-align:center;transition:color .25s}
+.track:hover .t-no{color:var(--accent)}
+.t-art{position:relative;width:84px;aspect-ratio:1;overflow:hidden;background:#050505;border:1px solid var(--line)}
+.t-art img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.track:hover .t-art img{transform:scale(1.07)}
+.t-art .play-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0006;opacity:0;transition:opacity .25s;font-size:22px;color:#fff}
+.track:hover .play-overlay,.play-overlay:focus-visible{opacity:1}
+.t-art.soon{display:grid;place-items:center;background:linear-gradient(135deg,#1c160c,#3a2b12)}
+.t-art.soon.red{background:linear-gradient(135deg,#22080c,#5f111c)}
+.t-art.soon span{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-align:center;line-height:1.05;padding:6px}
+.t-info h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.t-info p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.t-type{color:var(--dim)}
+.t-type.soon{color:var(--accent)}
+.t-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+/* Games */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.game{position:relative;display:flex;flex-direction:column;gap:34px;padding:24px;background:transparent;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:190px;transition:background .3s}
+.game:hover{background:#14120f}
+.game .g-top{display:flex;justify-content:space-between;align-items:start}
+.game .g-icon{font-size:30px;line-height:1;transition:transform .4s var(--ease)}
+.game:hover .g-icon{transform:scale(1.15) rotate(-6deg)}
+.game .g-no{color:var(--dim)}
+.game h3{margin:auto 0 4px;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase}
+.game p{margin:0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px}
+.game .arr{color:var(--dim);transition:color .25s,transform .3s var(--ease)}
+.game:hover .arr{color:var(--accent);transform:translate(3px,-3px)}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end}
+.about blockquote{margin:0;font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);line-height:1.12}
+.about blockquote em{color:var(--accent);transition:color .5s}
+.about p{color:var(--muted);margin:0}
+.about p b{color:var(--ink)}
+
+/* Footer */
+.footer{margin-top:100px;border-top:1px solid var(--line);overflow:hidden}
+.footer-big{font-family:var(--display);font-size:clamp(70px,17vw,250px);line-height:.85;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);text-align:center;padding:40px 0 10px;user-select:none}
+.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0 90px;color:var(--dim)}
+
+/* ===== Floating soundtrack pill ===== */
+.sound{position:fixed;right:18px;bottom:18px;z-index:25;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:#151311ee;border:1px solid var(--line2);backdrop-filter:blur(10px);max-width:calc(100vw - 36px);box-shadow:0 14px 30px -14px #000;transition:border-color .3s}
+.sound:hover{border-color:var(--accent)}
+.sound .mini{width:30px;height:30px;flex:none;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 22%,#0b0b0b 23% 26%,#181818 27% 40%,#0b0b0b 41% 44%,#181818 45%);animation:spin 2.2s linear infinite;animation-play-state:paused;transition:background .5s}
+.sound[aria-pressed="true"] .mini{animation-play-state:running}
+.sound .txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.sound .txt small{font-size:8px;letter-spacing:.24em;color:var(--dim);font-weight:800;text-transform:uppercase}
+.sound .txt span{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Modal player ===== */
+.modal{display:none;position:fixed;inset:0;z-index:40;background:#000000e8;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.dialog{width:min(780px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#12100e;border:1px solid var(--line2);border-top:3px solid var(--accent);animation:rise .35s var(--ease)}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:20px}
+.dialog-head h3{margin:0;font-family:var(--display);font-weight:400;font-size:28px;text-transform:uppercase;line-height:1}
+.dialog-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.close{width:40px;height:40px;flex:none;border:1px solid var(--line2);border-radius:50%;font-size:20px;transition:border-color .2s,color .2s}
+.close:hover{border-color:var(--accent);color:var(--accent)}
+.media video{display:block;width:100%;max-height:65vh;background:#000}
+.audio{display:none;align-items:center;flex-direction:column;gap:18px;padding:4px 24px 28px}
+.audio.on{display:flex}
+.audio img{width:220px;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+.audio audio{width:100%}
+
+/* ===== Reveal ===== */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:50px 0 70px;min-height:0;gap:56px}
+  .deck{width:min(100%,400px)}
+  .about{grid-template-columns:1fr;gap:24px}
+  .track{grid-template-columns:36px 64px 1fr;grid-template-areas:"no art info" ". . actions";row-gap:12px}
+  .t-no{grid-area:no}.t-art{grid-area:art;width:64px}.t-info{grid-area:info}.t-type{display:none}.t-actions{grid-area:actions;justify-content:flex-start}
+}
+@media(max-width:640px){
+  .links{display:none}
+  .logo small{display:none}
+  .eras .wrap,.lib-grid{grid-template-columns:1fr!important}
+  .lib-btn img{width:50px;height:50px}
+  .era-btn{border-left:0;border-right:0!important;border-bottom:1px solid var(--line);padding:18px 4px}
+  .era-btn:last-child{border-bottom:0}
+  .section{padding:72px 0 20px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-num{grid-row:auto;font-size:64px}
+  .side{grid-template-columns:1fr}
+  .side-badge{display:none}
+  .track{grid-template-columns:30px 56px 1fr;gap:14px;padding:14px 0}
+  .t-art{width:56px}
+  .sound{right:12px;bottom:12px;padding-right:12px}
+  .sound .txt small{display:none}
+  .footer-row{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-era="dangerous">
+<a class="skip" href="#top">Saltar al contenido</a>
+<audio id="site-soundtrack" preload="none"></audio>
+
+<!-- Ticker -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="JisusDev Music Studios, inicio"><span class="logo-disc" aria-hidden="true"></span>JISUSDEV <small>/ MUSIC STUDIOS</small></a>
+    <nav class="links" aria-label="Principal"><a href="#session">Megamix</a><a href="#music">Music</a><a href="#games">Games</a><a href="#about">About</a></nav>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+  <!-- Hero -->
+  <section class="wrap hero">
+    <div>
+      <div class="mono present"><b>Michael Jackson &amp; JisusDev</b> presents:</div>
+      <h1><span class="big">Three Eras</span><span class="script">One Groove.</span></h1>
+      <div class="hero-meta mono"><span class="accent">A Danceable Megamix</span><span>Pancho Music Studios</span><span>Party Mix Session 1</span></div>
+      <p class="hero-copy">Tres épocas. Tres identidades musicales. Un solo groove. Un recorrido por Dangerous, HIStory y Blood on the Dance Floor.</p>
+      <div class="hero-actions"><a class="btn solid" href="#session">Explore the session</a><a class="btn" href="#music">Browse music</a></div>
+    </div>
+
+    <div class="deck" id="deck">
+      <div class="sleeve" aria-hidden="true">
+        <div class="s-top mono"><span>JisusDev</span><span>Session 1</span></div>
+        <div class="s-title">Three Eras<em>One Groove.</em></div>
+      </div>
+      <button class="record" id="record" type="button" aria-label="Reproducir el tema seleccionado">
+        <span class="spin"><span class="label" id="v-label"><img id="v-art" alt=""><span class="label-txt"><b>JD</b><small>Party Mix · S1</small></span></span></span>
+      </button>
+      <span class="arm" aria-hidden="true"></span>
+      <div class="record-hint mono" aria-live="polite"><i aria-hidden="true"></i><span id="hint">Toca el vinilo</span><span id="v-time"></span></div>
+      <div class="v-prog" aria-hidden="true"><span id="v-bar"></span></div>
+      <!-- Reproductor del vinilo (oculto, solo sonido) -->
+      <video id="v-player" playsinline preload="none" hidden></video>
+    </div>
+  </section>
+
+  <!-- Era switcher -->
+  <section class="eras" aria-label="Elige una era">
+    <div class="wrap">
+      <button class="era-btn" type="button" data-era="dangerous" aria-pressed="true"><span class="yr mono">1991</span><strong>Dangerous</strong><span class="tg">The golden era</span></button>
+      <button class="era-btn" type="button" data-era="history" aria-pressed="false"><span class="yr mono">1995</span><strong>HIStory</strong><span class="tg">Past, present &amp; future</span></button>
+      <button class="era-btn" type="button" data-era="botdf" aria-pressed="false"><span class="yr mono">1997</span><strong>Blood on the Dance Floor</strong><span class="tg">History in the mix</span></button>
+    </div>
+  </section>
+
+  <!-- Biblioteca: elige el tema que suena en el vinilo -->
+  <section class="library" aria-labelledby="lib-title">
+    <div class="wrap lib-head"><span class="mono accent" id="lib-title">Biblioteca · Pon un disco</span><span class="mono lib-note">Elige un tema y suena en el vinilo</span></div>
+    <div class="wrap lib-grid" id="lib-strip"></div>
+  </section>
+
+  <!-- Megamix -->
+  <section class="section wrap" id="session">
+    <div class="sec-head reveal">
+      <div class="sec-num" aria-hidden="true">01</div>
+      <div><span class="mono accent">Featured session</span><h2>The <em>megamix</em></h2></div>
+      <p>Una sesión continua que conecta tres eras de Michael Jackson. La selección musical sigue en producción.</p>
+    </div>
+    <article class="side reveal">
+      <div>
+        <span class="status mono"><i aria-hidden="true"></i>Party Mix Session 1 · In production</span>
+        <h3>Three eras.<br><em>One groove.</em></h3>
+        <p>Una experiencia bailable que une los sonidos, la energía y la estética de tres álbumes icónicos. Más canciones y transiciones se irán incorporando antes del lanzamiento.</p>
+        <div class="chips"><span class="chip g">Dangerous</span><span class="chip s">HIStory</span><span class="chip r">Blood on the Dance Floor</span></div>
+        <div style="margin-top:26px"><span class="btn ghost">Megamix in progress</span></div>
+      </div>
+      <div class="side-badge" aria-hidden="true">SIDE A</div>
+    </article>
+  </section>
+
+  <!-- Music -->
+  <section class="section wrap" id="music">
+    <div class="sec-head reveal">
+      <div class="sec-num" aria-hidden="true">02</div>
+      <div><span class="mono accent">Catalog</span><h2>Remixes <em>&amp;</em> music</h2></div>
+      <p>Escucha los proyectos publicados y visita sus enlaces de BandLab.</p>
+    </div>
+    <ol class="tracks" id="mix-list"></ol>
+  </section>
+
+  <!-- Games -->
+  <section class="section wrap" id="games">
+    <div class="sec-head reveal">
+      <div class="sec-num" aria-hidden="true">03</div>
+      <div><span class="mono accent">Play</span><h2>Games <em>&amp;</em> projects</h2></div>
+      <p>Experimentos HTML5, Roblox y proyectos de Pancho Games Studios.</p>
+    </div>
+    <div class="games" id="game-list"></div>
+  </section>
+
+  <!-- About -->
+  <section class="section wrap" id="about">
+    <div class="sec-head reveal">
+      <div class="sec-num" aria-hidden="true">04</div>
+      <div><span class="mono accent">About</span><h2>JisusDev</h2></div>
+    </div>
+    <div class="about reveal">
+      <blockquote>Hecho por <em>amor a la música.</em></blockquote>
+      <p><b>JisusDev Music Studios</b> reúne remixes inspirados en Michael Jackson, proyectos musicales y experimentos creativos. Fan-made, no oficial y no monetizado.<br><br>© 2026 JisusDev · Pancho Music Studios</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-big" aria-hidden="true">One Groove</div>
+  <div class="wrap footer-row mono"><span>© 2026 JisusDev Music Studios</span><span>Fan-made · Not affiliated with the Estate of Michael Jackson</span></div>
+</footer>
+
+<!-- Floating soundtrack control -->
+<button id="soundtrack-toggle" class="sound" type="button" aria-pressed="false" aria-label="Activar soundtrack del sitio">
+  <span class="mini" aria-hidden="true"></span>
+  <span class="txt"><small>Música de fondo</small><span id="sound-name">Soundtrack OFF</span></span>
+</button>
+
+<!-- Player -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-desc">
+  <div class="dialog">
+    <div class="dialog-head">
+      <div><span class="mono accent">Now playing</span><h3 id="m-title">—</h3><p id="m-desc"></p></div>
+      <button class="close" type="button" data-close aria-label="Cerrar reproductor">×</button>
+    </div>
+    <div class="media">
+      <video id="m-video" controls playsinline></video>
+      <div class="audio" id="m-audio"><img id="m-art" alt=""><audio id="m-audio-el" controls></audio></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+document.documentElement.classList.add("js");
+
+/* ===== Contenido (edita aquí) ===== */
+var mixes=[
+{title:"Chicago: The Mix",desc:"Xscape: This Is It in the Mix",cover:"Gemini_Generated_Image_q23v3fq23v3fq23v.jpe",video:"Chicago The mix.mp4",bandlab:"https://www.bandlab.com/track/94e54f180c844045977c2e2361cbfbea_b5ca7c5be83f4e95bb1b2c56e3d1028f"},
+{title:"Don't Stop 'Til You Get Enough",desc:"This Is It in the Mix",cover:"Gemini_Generated_Image_fiajdofiajdofiaj.jpe",video:"Don't Stop 'til I Get Enough.mp4",audio:"AUD-20261014-WA0001.mp3",bandlab:"https://www.bandlab.com/track/61f58130-7ff7-4049-8171-1734de4d95f8?revId=a06afc26-de83-4af3-9856-1f7a47f1454c"},
+{title:"Don't Stop 'Til You Get Enough",desc:"",cover:"1792015668755.jpg",audio:"AUD-20261014-WA0001.mp3"},
+{title:"Proyecto solista",desc:"Originales en camino · Pancho Music Studios",notice:"SOLO PROJECT",tone:"gold",badge:"SOON"},
+{title:"Próximamente",desc:"Nuevos remixes y proyectos en preparación",notice:"NEW REMIX",tone:"red",badge:"COMING SOON"}];
+var games=[
+{name:"Among Us Mini",tag:"HTML5 · Fan game",icon:"🔴",url:"amongus.html"},
+{name:"Escapa del tsunami por autos",tag:"Obby · Roblox",icon:"🚗",url:"https://www.roblox.com/es/games/70603456155056/Escapa-de-el-tsunami-por-autos"},
+{name:"Escape del tsunami por joyas",tag:"Obby · Roblox",icon:"💎",url:"https://www.roblox.com/es/games/117666384645004/Escape-del-tsunami-por-joyas"},
+{name:"Blox War",tag:"Acción · Roblox",icon:"⚔️",url:"https://www.roblox.com/es/games/121209803244913/Blox-War"},
+{name:"Pancho Games Studios",tag:"Comunidad · Roblox",icon:"🎮",url:"https://www.roblox.com/es/communities/993576115/Pancho-Games-Studios"}];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})}
+function file(s){return encodeURI(s).replace(/'/g,"%27")}
+function pad(n){return (n<10?"0":"")+n}
+
+/* ===== Ticker ===== */
+var tk="Three Eras · One Groove · Dangerous 1991 · HIStory 1995 · Blood on the Dance Floor 1997 · Party Mix Session 1 · JisusDev Music Studios · Fan-made · ";
+document.getElementById("ticker").innerHTML='<span>'+esc(tk+tk)+'</span><span>'+esc(tk+tk)+'</span>';
+
+/* ===== Tracklist ===== */
+document.getElementById("mix-list").innerHTML=mixes.map(function(m,i){
+  var art,type,actions;
+  if(m.notice){
+    art='<div class="t-art soon'+(m.tone==="red"?" red":"")+'"><span>'+esc(m.notice)+'</span></div>';
+    type='<span class="t-type soon mono">'+esc(m.badge||"Soon")+'</span>';
+    actions='<span class="btn sm ghost">In preparation</span>';
+  }else{
+    art='<div class="t-art"><img src="'+file(m.cover)+'" alt="Portada de '+esc(m.title)+'" loading="lazy" decoding="async">'+
+        '<button class="play play-overlay" type="button" data-i="'+i+'" aria-label="Reproducir '+esc(m.title)+'"><span aria-hidden="true">▶</span></button></div>';
+    type='<span class="t-type mono">'+(m.video?"Video":"Audio")+'</span>';
+    actions='<button class="btn sm solid play" type="button" data-i="'+i+'">▶ Play</button>';
+    if(m.bandlab)actions+='<a class="btn sm" href="'+esc(m.bandlab)+'" target="_blank" rel="noopener">BandLab ↗</a>';
+    if(m.video)actions+='<a class="btn sm" href="'+file(m.video)+'" download>Download</a>';
+  }
+  return '<li class="track reveal"><span class="t-no" aria-hidden="true">'+pad(i+1)+'</span>'+art+
+    '<div class="t-info"><h3>'+esc(m.title)+'</h3>'+(m.desc?'<p>'+esc(m.desc)+'</p>':'')+'</div>'+type+
+    '<div class="t-actions">'+actions+'</div></li>';
+}).join("");
+
+/* ===== Games ===== */
+document.getElementById("game-list").innerHTML=games.map(function(g,i){
+  var ext=g.url.indexOf("http")===0;
+  return '<a class="game reveal" href="'+esc(g.url)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+
+    '<div class="g-top"><span class="g-icon" aria-hidden="true">'+g.icon+'</span><span class="g-no mono">'+pad(i+1)+'</span></div>'+
+    '<div><h3>'+esc(g.name)+'</h3><p><span>'+esc(g.tag)+'</span><span class="arr" aria-hidden="true">'+(ext?"↗":"→")+'</span></p></div>'+
+    (ext?'<span class="sr"> (se abre en otra pestaña)</span>':'')+'</a>';
+}).join("");
+
+/* ===== Era switcher: cambia el color de toda la página ===== */
+var eraBtns=document.querySelectorAll(".era-btn");
+function setEra(era){
+  document.body.setAttribute("data-era",era);
+  eraBtns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.era===era?"true":"false")});
+  try{localStorage.setItem("jd-era",era)}catch(e){}
+}
+eraBtns.forEach(function(b){b.addEventListener("click",function(){setEra(b.dataset.era)})});
+try{var saved=localStorage.getItem("jd-era");if(saved&&document.querySelector('.era-btn[data-era="'+saved+'"]'))setEra(saved)}catch(e){}
+
+/* ===== Soundtrack (vinilo + botón flotante) ===== */
+var soundtrack=document.getElementById("site-soundtrack"),soundBtn=document.getElementById("soundtrack-toggle"),soundName=document.getElementById("sound-name");
+var soundEnabled=false,bgVolume=0.24,duckVolume=0.055;
+var tracks=["Velvet_Steps_on_Satin_Floor.mp3","Midnight_Velvet_Strut.mp3"],ti=0;
+soundtrack.volume=bgVolume;soundtrack.src=tracks[ti];
+function trackName(){return tracks[ti].replace(".mp3","").replace(/_/g," ")}
+function setUI(on,text){
+  soundEnabled=on;soundName.textContent=text;
+  var label=on?"Pausar soundtrack del sitio":"Activar soundtrack del sitio";
+  soundBtn.setAttribute("aria-pressed",on?"true":"false");soundBtn.setAttribute("aria-label",label);
+}
+function play(){soundtrack.volume=busy()?duckVolume:bgVolume;soundtrack.play().then(function(){setUI(true,trackName())}).catch(function(){setUI(false,"Toca para activar")})}
+function toggle(){if(!soundEnabled)play();else{soundtrack.pause();setUI(false,"Soundtrack OFF")}}
+soundBtn.addEventListener("click",toggle);
+soundtrack.addEventListener("ended",function(){if(!soundEnabled)return;ti=(ti+1)%tracks.length;soundtrack.src=tracks[ti];play()});
+
+/* ===== Reproductor ===== */
+var modal=document.getElementById("modal"),video=document.getElementById("m-video"),audio=document.getElementById("m-audio-el"),box=document.getElementById("m-audio"),art=document.getElementById("m-art");
+var lastFocus=null;
+var vp=document.getElementById("v-player");
+/* ¿Está sonando algún tema (vinilo o reproductor)? -> la música de fondo baja */
+function busy(){return !vp.paused||!video.paused||!audio.paused}
+function duck(){if(soundEnabled)soundtrack.volume=duckVolume}
+function restore(){if(soundEnabled&&!busy())soundtrack.volume=bgVolume}
+[video,audio].forEach(function(p){p.addEventListener("play",duck);p.addEventListener("pause",restore);p.addEventListener("ended",restore)});
+function isOpen(){return modal.classList.contains("open")}
+function close(){
+  if(!isOpen())return;
+  modal.classList.remove("open");document.body.classList.remove("locked");
+  video.pause();video.removeAttribute("src");video.load();video.style.display="block";
+  audio.pause();audio.removeAttribute("src");audio.load();box.classList.remove("on");
+  restore();if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function open(m,trigger){
+  lastFocus=trigger||document.activeElement;
+  vp.pause();
+  document.getElementById("m-title").textContent=m.title;
+  document.getElementById("m-desc").textContent=m.desc||"";
+  video.style.display="none";box.classList.remove("on");
+  if(m.video){video.style.display="block";video.poster=m.cover?file(m.cover):"";video.src=file(m.video);video.play().catch(function(){})}
+  else if(m.audio){box.classList.add("on");art.src=file(m.cover);art.alt="Portada de "+m.title;audio.src=file(m.audio);audio.play().catch(function(){})}
+  modal.classList.add("open");document.body.classList.add("locked");
+  modal.querySelector(".close").focus();
+}
+document.addEventListener("click",function(e){
+  var p=e.target.closest(".play");
+  if(p){open(mixes[+p.dataset.i],p);return}
+  if(e.target.closest("[data-close]")||e.target===modal)close();
+});
+document.addEventListener("keydown",function(e){
+  if(!isOpen())return;
+  if(e.key==="Escape"){close();return}
+  if(e.key==="Tab"){
+    var f=[].filter.call(modal.querySelectorAll("button,[href],video,audio"),function(el){return el.offsetParent!==null});
+    if(!f.length)return;var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault()}
+    else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault()}
+  }
+});
+
+/* ===== Vinilo + biblioteca ===== */
+var deck=document.getElementById("deck"),record=document.getElementById("record"),hint=document.getElementById("hint");
+var vLabel=document.getElementById("v-label"),vArt=document.getElementById("v-art"),vTime=document.getElementById("v-time"),vBar=document.getElementById("v-bar");
+var lib=[];mixes.forEach(function(m,i){if(m.audio||m.video)lib.push(i)});   // solo temas publicados
+var cur=-1,strip=document.getElementById("lib-strip");
+strip.style.gridTemplateColumns="repeat("+lib.length+",1fr)";
+strip.innerHTML=lib.map(function(mi,k){
+  var m=mixes[mi];
+  return '<button class="era-btn lib-btn" type="button" data-k="'+k+'" aria-pressed="false">'+
+    '<span class="yr mono">'+pad(k+1)+' · '+(m.audio?"Audio":"Video")+'<span class="lib-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>'+
+    '<span class="lib-row"><img src="'+file(m.cover)+'" alt="" loading="lazy"><span><strong>'+esc(m.title)+'</strong>'+(m.desc?'<span class="tg">'+esc(m.desc)+'</span>':'')+'</span></span></button>';
+}).join("");
+var libBtns=strip.querySelectorAll(".lib-btn");
+function fmt(t){if(!isFinite(t))return "";t=Math.floor(t);return Math.floor(t/60)+":"+pad(t%60)}
+function load(k){
+  cur=k;var m=mixes[lib[k]];
+  vp.src=file(m.audio||m.video);
+  vArt.src=file(m.cover);vLabel.classList.add("has-art");
+  libBtns.forEach(function(b,i){b.setAttribute("aria-pressed",i===k?"true":"false");b.classList.remove("is-playing")});
+  hint.textContent=pad(k+1)+" · "+m.title;vTime.textContent="";vBar.style.width="0";
+  record.setAttribute("aria-label","Reproducir "+m.title);
+}
+function vplay(){vp.play().catch(function(){hint.textContent="No se pudo reproducir"})}
+function vtoggle(){if(vp.paused)vplay();else vp.pause()}
+record.addEventListener("click",function(){if(cur<0)load(0);vtoggle()});
+libBtns.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.k;if(k===cur){vtoggle()}else{load(k);vplay()}})});
+vp.addEventListener("play",function(){deck.classList.add("playing");libBtns[cur].classList.add("is-playing");record.setAttribute("aria-label","Pausar "+mixes[lib[cur]].title);duck()});
+vp.addEventListener("pause",function(){deck.classList.remove("playing");if(cur>=0){libBtns[cur].classList.remove("is-playing");record.setAttribute("aria-label","Reproducir "+mixes[lib[cur]].title)}restore()});
+vp.addEventListener("timeupdate",function(){vTime.textContent=fmt(vp.currentTime)+(isFinite(vp.duration)?" / "+fmt(vp.duration):"");vBar.style.width=(vp.duration?vp.currentTime/vp.duration*100:0)+"%"});
+vp.addEventListener("ended",function(){load((cur+1)%lib.length);vplay()});   // pasa al siguiente tema
+if(lib.length)load(0);
+
+/* ===== Animación al hacer scroll + menú activo ===== */
+var reveals=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");ro.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  reveals.forEach(function(el){
+    var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
+    if(el.classList.contains("track")||el.classList.contains("game"))el.style.transitionDelay=(sib%5)*70+"ms";
+    ro.observe(el);
+  });
+  var links=document.querySelectorAll(".links a");
+  var so=new IntersectionObserver(function(en){en.forEach(function(x){
+    if(x.isIntersecting)links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+x.target.id)});
+  })},{rootMargin:"-45% 0px -50% 0px"});
+  ["session","music","games","about"].forEach(function(id){so.observe(document.getElementById(id))});
+}else{reveals.forEach(function(el){el.classList.add("in")})}
+})();
+</script>
+</body>
+</html>
