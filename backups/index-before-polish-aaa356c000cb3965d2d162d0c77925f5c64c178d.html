@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="JisusDev Music Studios presenta Three Eras. One Groove. Una experiencia megamix inspirada en Dangerous, HIStory y Blood on the Dance Floor.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Three Eras. One Groove. · JisusDev Music Studios</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#111;--ink:#f5f1e9;--muted:#aaa39a;--line:#ffffff20;--gold:#c8a85c;--silver:#c9ced6;--red:#e52b36;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 8%,#6b4a182c,transparent 35%),radial-gradient(ellipse at 85% 35%,#8c172022,transparent 38%),linear-gradient(#080808,#0d0d0d 55%,#080808)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px clamp(18px,5vw,72px);background:#080808eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.logo{font-weight:900;letter-spacing:.18em;font-size:13px}.logo b{color:var(--red)}.logo i{font-style:normal;color:var(--gold)}.links{display:flex;gap:20px;flex-wrap:wrap}.links a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.links a:hover{color:white}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.hero{min-height:660px;display:grid;align-content:center;text-align:center;padding:76px 0 82px}.eyebrow,.label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:800}.present{font-size:11px;letter-spacing:.2em;color:#c9c2b7;margin-bottom:20px}.hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.055em;line-height:.92;font-size:clamp(48px,9vw,112px);margin:0;text-transform:uppercase}.hero h1 span{display:block;color:var(--gold);font-style:italic}.subtitle{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#e4ded4;margin:22px 0 0}.hero-copy{max-width:590px;margin:18px auto 0;color:var(--muted);font-size:15px}.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border:1px solid var(--line);border-radius:3px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;background:#ffffff08}.btn.primary{background:var(--gold);border-color:var(--gold);color:#100e0a}.btn:hover{filter:brightness(1.15)}
+.era-strip{display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto 20px;max-width:920px;min-height:190px;border:1px solid #ffffff22;overflow:hidden}.era{position:relative;display:flex;flex-direction:column;justify-content:end;text-align:left;padding:22px;min-height:190px;overflow:hidden}.era:before{content:"";position:absolute;inset:0;opacity:.8;pointer-events:none}.era>*{position:relative}.era small{font-size:9px;letter-spacing:.25em;text-transform:uppercase;opacity:.8}.era strong{font-family:Georgia,serif;font-size:clamp(20px,3vw,34px);font-weight:500;line-height:1.05;margin-top:8px}.era.dangerous{background:linear-gradient(145deg,#070707,#241d10)}.era.dangerous:before{background:radial-gradient(ellipse at 50% 5%,#b88b3b66,transparent 65%)}.era.history{background:linear-gradient(145deg,#090b10,#272a31)}.era.history:before{background:radial-gradient(ellipse at 50% 5%,#d5dbe766,transparent 65%)}.era.botdf{background:linear-gradient(145deg,#130609,#400c15)}.era.botdf:before{background:radial-gradient(ellipse at 50% 5%,#ef263d66,transparent 65%)}.era.dangerous strong{color:#d7b765}.era.history strong{color:#e0e3e9}.era.botdf strong{color:#ff5966}
+.section{padding:70px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.section h2{font-family:Georgia,serif;font-size:clamp(32px,5vw,54px);font-weight:500;line-height:1;margin:8px 0}.section-intro{color:var(--muted);max-width:600px;margin:0}.feature{position:relative;padding:clamp(22px,5vw,42px);border:1px solid #c8a85c55;background:linear-gradient(115deg,#17130d,#0e0e0e 48%,#1c0a0e);overflow:hidden}.feature:after{content:"";position:absolute;right:-60px;top:-120px;width:340px;height:340px;border:1px solid #c8a85c33;border-radius:50%;box-shadow:0 0 0 25px #c8a85c0b,0 0 0 55px #c8a85c08}.feature>*{position:relative;z-index:1}.feature-top{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}.feature h3{font-family:Georgia,serif;font-weight:500;font-size:clamp(28px,5vw,52px);line-height:1.05;margin:12px 0}.feature p{color:var(--muted);max-width:600px}.feature .era-names{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tag{padding:7px 10px;border:1px solid var(--line);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.tag.gold{color:var(--gold);border-color:#c8a85c66}.tag.silver{color:var(--silver);border-color:#c9ced666}.tag.red{color:#ff6973;border-color:#e52b3666}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:24px}.card{background:linear-gradient(145deg,#151515,#0d0d0d);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#c8a85c66}.cover{aspect-ratio:16/10;background:#050505;position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover button{position:absolute;inset:0;border:0;background:#0005;color:white;font-size:32px}.cover button:hover{background:#0002}.cover.notice{display:grid;place-items:center;background:linear-gradient(135deg,#17120a,#3a2b12)}.cover.notice.red{background:linear-gradient(135deg,#21080c,#68121e)}.cover.notice strong{font-family:Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.12em;text-align:center;padding:20px}.body{padding:17px}.body h3{font-size:15px;margin:0 0 6px}.body p{font-size:12px;color:var(--muted);min-height:36px;margin:0 0 14px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions .btn{font-size:9px;padding:9px 11px}.game{display:flex;gap:14px;align-items:center;padding:17px;min-height:88px}.game-icon{font-size:26px}.game h3{font-size:14px;margin:0 0 3px}.game p{font-size:11px;color:var(--muted);margin:0}
+.about{max-width:720px;color:var(--muted)}.footer{text-align:center;border-top:1px solid var(--line);padding:28px 18px;color:#77716a;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#000e;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(720px,100%);background:#111;border:1px solid #c8a85c77;overflow:hidden}.dialog-head{display:flex;justify-content:space-between;gap:15px;padding:17px}.dialog-head p{color:var(--muted);font-size:12px;margin:4px 0}.close{border:1px solid var(--line);width:36px;height:36px;background:none;color:white}.media video{display:block;width:100%;max-height:65vh;background:#000}.audio{display:none;align-items:center;flex-direction:column;gap:16px;padding:24px}.audio.on{display:flex}.audio img{width:180px;aspect-ratio:1;object-fit:cover}.audio audio{width:100%}
+@media(max-width:680px){.nav{align-items:flex-start;flex-direction:column;gap:10px}.links{gap:13px}.hero{min-height:0;padding:65px 0}.era-strip{grid-template-columns:1fr}.era{min-height:130px}.section{padding:52px 0}.section-head{display:block}.section-head .section-intro{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<audio id="site-soundtrack" preload="auto"></audio>
+<button id="soundtrack-toggle" class="btn" type="button" aria-pressed="false" style="position:fixed;right:16px;bottom:16px;z-index:20;background:#111;border-color:#c8a85c88">♫ Soundtrack: OFF</button>
+<header class="nav"><a class="logo" href="#top"><b>J</b>ISUS <i>D</i>EV <span style="color:#777">/ MUSIC STUDIOS</span></a><nav class="links"><a href="#session">Megamix</a><a href="#music">Music</a><a href="#games">Games</a><a href="#about">About</a></nav></header>
+<main id="top">
+<section class="hero wrap">
+<div class="present">MICHAEL JACKSON &amp; JISUSDEV PRESENTS:</div>
+<div class="eyebrow">PANCHO MUSIC STUDIOS · PARTY MIX SESSION 1</div>
+<h1>Three Eras<span>One Groove.</span></h1>
+<div class="subtitle">A Danceable Megamix</div>
+<p class="hero-copy">Tres épocas. Tres identidades musicales. Un solo groove. Un recorrido por Dangerous, HIStory y Blood on the Dance Floor.</p>
+<div class="hero-actions"><a class="btn primary" href="#session">Explore the session</a><a class="btn" href="#music">Browse music</a></div>
+</section>
+<section class="wrap" aria-label="The three eras">
+<div class="era-strip">
+<div class="era dangerous"><small>1991 · The golden era</small><strong>DANGEROUS</strong></div>
+<div class="era history"><small>1995 · Past, present &amp; future</small><strong>HIStory</strong></div>
+<div class="era botdf"><small>1997 · History in the mix</small><strong>Blood on the Dance Floor</strong></div>
+</div>
+</section>
+<section class="section wrap" id="session"><div class="label">01 / Featured session</div><h2>The megamix</h2><p class="section-intro">Una sesión continua que conecta tres eras de Michael Jackson. La selección musical sigue en producción.</p>
+<article class="feature"><div class="feature-top">Party Mix Session 1 · In production</div><h3>THREE ERAS.<br>ONE GROOVE.</h3><p>Una experiencia bailable que une los sonidos, la energía y la estética de tres álbumes icónicos. Más canciones y transiciones se irán incorporando antes del lanzamiento.</p><div class="era-names"><span class="tag gold">Dangerous</span><span class="tag silver">HIStory</span><span class="tag red">Blood on the Dance Floor</span></div><span class="btn">Megamix in progress</span></article>
+</section>
+<section class="section wrap" id="music"><div class="section-head"><div><div class="label">02 / Catalog</div><h2>Remixes &amp; music</h2></div><p class="section-intro">Escucha los proyectos publicados y visita sus enlaces de BandLab.</p></div><div class="grid" id="mix-grid"></div></section>
+<section class="section wrap" id="games"><div class="label">03 / Play</div><h2>Games &amp; projects</h2><p class="section-intro">Experimentos HTML5, Roblox y proyectos de Pancho Games Studios.</p><div class="grid" id="game-list"></div></section>
+<section class="section wrap" id="about"><div class="label">04 / About</div><h2>JisusDev</h2><p class="about"><b>JisusDev Music Studios</b> reúne remixes inspirados en Michael Jackson, proyectos musicales y experimentos creativos. Fan-made, no oficial y no monetizado. Hecho por amor a la música.<br><br>© 2026 JisusDev · Pancho Music Studios</p></section>
+</main>
+<footer class="footer">Fan-made · Not affiliated with the Estate of Michael Jackson</footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><div><h3 id="m-title">—</h3><p id="m-desc"></p></div><button class="close" data-close aria-label="Close">×</button></div><div class="media"><video id="m-video" controls playsinline></video><div class="audio" id="m-audio"><img id="m-art" alt=""><audio id="m-audio-el" controls></audio></div></div></div></div>
+<script>
+(function(){
+var mixes=[
+{title:"Chicago: The Mix",desc:"Xscape: This Is It in the Mix",cover:"Gemini_Generated_Image_q23v3fq23v3fq23v.jpe",video:"Chicago The mix.mp4",bandlab:"https://www.bandlab.com/track/94e54f180c844045977c2e2361cbfbea_b5ca7c5be83f4e95bb1b2c56e3d1028f",},
+{title:"Don't Stop 'Til You Get Enough",desc:"This Is It in the Mix",cover:"Gemini_Generated_Image_fiajdofiajdofiaj.jpe",video:"Don't Stop 'til I Get Enough.mp4",audio:"AUD-20261014-WA0001.mp3",bandlab:"https://www.bandlab.com/track/61f58130-7ff7-4049-8171-1734de4d95f8?revId=a06afc26-de83-4af3-9856-1f7a47f1454c",},
+{title:"Don't Stop 'Til You Get Enough",desc:"",cover:"1792015668755.jpg",audio:"AUD-20261014-WA0001.mp3",},
+{title:"Proyecto solista",desc:"Originales en camino · Pancho Music Studios",notice:"SOLO PROJECT",tone:"gold",badge:"SOON"},
+{title:"Próximamente",desc:"Nuevos remixes y proyectos en preparación",notice:"NEW REMIX",tone:"red",badge:"COMING SOON"}];
+var games=[
+{name:"Among Us Mini",tag:"HTML5 · Fan game",icon:"🔴",url:"amongus.html"},
+{name:"Escapa del tsunami por autos",tag:"Obby · Roblox",icon:"🚗",url:"https://www.roblox.com/es/games/70603456155056/Escapa-de-el-tsunami-por-autos"},
+{name:"Escape del tsunami por joyas",tag:"Obby · Roblox",icon:"💎",url:"https://www.roblox.com/es/games/117666384645004/Escape-del-tsunami-por-joyas"},
+{name:"Blox War",tag:"Acción · Roblox",icon:"⚔️",url:"https://www.roblox.com/es/games/121209803244913/Blox-War"},
+{name:"Pancho Games Studios",tag:"Comunidad · Roblox",icon:"🎮",url:"https://www.roblox.com/es/communities/993576115/Pancho-Games-Studios"}];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})}
+document.getElementById("mix-grid").innerHTML=mixes.map(function(m,i){var a='<button class="btn primary play" data-i="'+i+'">Play</button>';if(m.bandlab)a+='<a class="btn" href="'+esc(m.bandlab)+'" target="_blank" rel="noopener">BandLab</a>';if(m.video)a+='<a class="btn" href="'+encodeURI(m.video)+'" download>Download</a>';return '<article class="card"><div class="cover'+(m.notice?' notice '+(m.tone==='red'?'red':''):'')+'">'+(m.notice?'<strong>'+m.notice+'</strong>':'<img src="'+esc(m.cover)+'" alt="'+esc(m.title)+' cover"><button class="play" data-i="'+i+'" aria-label="Play">▶</button>')+(m.badge?'<span class="tag" style="position:absolute;top:10px;right:10px;background:#080808bb">'+m.badge+'</span>':'')+'</div><div class="body"><h3>'+esc(m.title)+'</h3><p>'+esc(m.desc)+'</p><div class="actions">'+(m.notice?'<span class="btn">In preparation</span>':a)+'</div></div></article>'}).join("");
+document.getElementById("game-list").innerHTML=games.map(function(g){return '<a class="card game" href="'+esc(g.url)+'"'+(g.url.indexOf("http")===0?' target="_blank" rel="noopener"':'')+'><div class="game-icon">'+g.icon+'</div><div><h3>'+esc(g.name)+'</h3><p>'+esc(g.tag)+'</p></div></a>'}).join("");
+var modal=document.getElementById("modal"),video=document.getElementById("m-video"),audio=document.getElementById("m-audio-el"),box=document.getElementById("m-audio"),art=document.getElementById("m-art");
+var soundtrack=document.getElementById("site-soundtrack"),soundBtn=document.getElementById("soundtrack-toggle"),soundEnabled=false,bgVolume=0.24,duckVolume=0.055;
+var soundtrackTracks=["Velvet_Steps_on_Satin_Floor.mp3","Midnight_Velvet_Strut.mp3"],soundtrackIndex=0;
+soundtrack.volume=bgVolume;soundtrack.src=soundtrackTracks[soundtrackIndex];
+function soundtrackLabel(){return "♫ "+soundtrackTracks[soundtrackIndex].replace(".mp3","").replace(/_/g," ") }
+function playSoundtrack(){soundtrack.play().then(function(){soundEnabled=true;soundBtn.textContent=soundtrackLabel()+" · ON";soundBtn.setAttribute("aria-pressed","true")}).catch(function(){soundBtn.textContent="♫ Pulsa para activar";})}
+soundBtn.addEventListener("click",function(){if(!soundEnabled){playSoundtrack()}else{soundtrack.pause();soundEnabled=false;soundBtn.textContent="♫ Soundtrack: OFF";soundBtn.setAttribute("aria-pressed","false")}});
+soundtrack.addEventListener("ended",function(){if(!soundEnabled)return;soundtrackIndex=(soundtrackIndex+1)%soundtrackTracks.length;soundtrack.src=soundtrackTracks[soundtrackIndex];soundtrack.volume=bgVolume;soundtrackLabel();playSoundtrack()});
+function duckBackground(){if(soundEnabled)soundtrack.volume=duckVolume}function restoreBackground(){if(soundEnabled)soundtrack.volume=bgVolume}
+[video,audio].forEach(function(player){player.addEventListener("play",duckBackground);player.addEventListener("pause",restoreBackground);player.addEventListener("ended",restoreBackground)});
+function close(){modal.classList.remove("open");video.pause();video.removeAttribute("src");video.load();video.style.display="block";audio.pause();audio.removeAttribute("src");box.classList.remove("on")}
+function open(m){document.getElementById("m-title").textContent=m.title;document.getElementById("m-desc").textContent=m.desc;video.style.display="none";box.classList.remove("on");if(m.video){video.style.display="block";video.src=m.video;video.play().catch(function(){})}else if(m.audio){box.classList.add("on");art.src=m.cover;audio.src=m.audio;audio.play().catch(function(){})}modal.classList.add("open")}
+document.addEventListener("click",function(e){var p=e.target.closest(".play");if(p){open(mixes[+p.dataset.i]);return}if(e.target.closest("[data-close]")||e.target===modal)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+})();
+</script>
+</body>
+</html>
