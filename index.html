@@ -109,12 +109,20 @@ img{max-width:100%;display:block}
 .spin{position:absolute;inset:0;border-radius:50%;animation:spin 2.2s linear infinite;animation-play-state:paused}
 .playing .spin{animation-play-state:running}
 .label{position:absolute;inset:32%;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;transition:background .5s,color .5s}
+.label{overflow:hidden}
+.label img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.label.has-art img{display:block}
+.label.has-art .label-txt{display:none}
 .label b{font-family:var(--display);font-weight:400;font-size:clamp(18px,2.6vw,30px);line-height:1;letter-spacing:.04em}
 .label small{display:block;font-size:7px;letter-spacing:.22em;font-weight:800;text-transform:uppercase;margin-top:4px}
 .label:after{content:"";position:absolute;width:8%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px #0004}
 @keyframes spin{to{transform:rotate(360deg)}}
 .deck:hover .record{transform:translateX(6px)}
-.record-hint{position:absolute;right:4%;bottom:-34px;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.record-hint{position:absolute;left:0;right:4%;bottom:-40px;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.record-hint #hint{overflow:hidden;text-overflow:ellipsis}
+.record-hint #v-time{color:var(--dim)}
+.v-prog{position:absolute;left:30%;right:4%;bottom:-50px;height:2px;background:var(--line)}
+.v-prog span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear,background .5s}
 .record-hint i{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:background .3s}
 .playing .record-hint i{background:var(--accent);box-shadow:0 0 12px var(--accent)}
 .arm{position:absolute;right:-2%;top:22%;width:6px;height:44%;background:linear-gradient(#cfcfcf,#7d7d7d);border-radius:3px;transform-origin:50% 0;transform:rotate(-8deg);transition:transform .8s var(--ease);box-shadow:0 10px 20px #0008}
@@ -138,6 +146,25 @@ img{max-width:100%;display:block}
 .era-btn[aria-pressed="true"] strong{color:var(--c)}
 .era-btn[aria-pressed="true"] .tg{color:var(--ink)}
 .era-btn[aria-pressed="true"] .yr{color:var(--c)}
+
+/* ===== Library strip (temas para el vinilo) ===== */
+.library{border-bottom:1px solid var(--line)}
+.lib-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.lib-head .lib-note{color:var(--dim)}
+.lib-grid{display:grid}
+.lib-btn{--c:var(--accent)}
+.lib-btn .lib-row{display:flex;align-items:center;gap:16px;margin-top:12px}
+.lib-btn img{width:62px;height:62px;flex:none;object-fit:cover;border-radius:50%;border:1px solid var(--line2);filter:grayscale(1) brightness(.6);transition:filter .4s}
+.lib-btn strong{font-size:clamp(20px,2.2vw,30px);margin-top:0}
+.lib-btn .tg{font-size:16px}
+.lib-btn:hover img,.lib-btn[aria-pressed="true"] img{filter:none}
+.lib-btn.is-playing img{animation:spin 3s linear infinite}
+.lib-btn .yr{display:flex;align-items:center;gap:10px}
+.lib-eq{display:none;align-items:end;gap:2px;height:10px}
+.lib-eq i{width:2px;height:100%;background:var(--accent);transform-origin:bottom;animation:eqb 1s ease-in-out infinite}
+.lib-eq i:nth-child(2){animation-delay:-.3s}.lib-eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.lib-btn.is-playing .lib-eq{display:inline-flex}
 
 /* ===== Sections ===== */
 .section{padding:100px 0 30px}
@@ -249,7 +276,8 @@ img{max-width:100%;display:block}
 @media(max-width:640px){
   .links{display:none}
   .logo small{display:none}
-  .eras .wrap{grid-template-columns:1fr}
+  .eras .wrap,.lib-grid{grid-template-columns:1fr!important}
+  .lib-btn img{width:50px;height:50px}
   .era-btn{border-left:0;border-right:0!important;border-bottom:1px solid var(--line);padding:18px 4px}
   .era-btn:last-child{border-bottom:0}
   .section{padding:72px 0 20px}
@@ -300,11 +328,14 @@ img{max-width:100%;display:block}
         <div class="s-top mono"><span>JisusDev</span><span>Session 1</span></div>
         <div class="s-title">Three Eras<em>One Groove.</em></div>
       </div>
-      <button class="record" id="record" type="button" aria-label="Activar soundtrack del sitio">
-        <span class="spin"><span class="label"><span><b>JD</b><small>Party Mix · S1</small></span></span></span>
+      <button class="record" id="record" type="button" aria-label="Reproducir el tema seleccionado">
+        <span class="spin"><span class="label" id="v-label"><img id="v-art" alt=""><span class="label-txt"><b>JD</b><small>Party Mix · S1</small></span></span></span>
       </button>
       <span class="arm" aria-hidden="true"></span>
-      <div class="record-hint mono" aria-hidden="true"><i></i><span id="hint">Toca el vinilo</span></div>
+      <div class="record-hint mono" aria-live="polite"><i aria-hidden="true"></i><span id="hint">Toca el vinilo</span><span id="v-time"></span></div>
+      <div class="v-prog" aria-hidden="true"><span id="v-bar"></span></div>
+      <!-- Reproductor del vinilo (oculto, solo sonido) -->
+      <video id="v-player" playsinline preload="none" hidden></video>
     </div>
   </section>
 
@@ -315,6 +346,12 @@ img{max-width:100%;display:block}
       <button class="era-btn" type="button" data-era="history" aria-pressed="false"><span class="yr mono">1995</span><strong>HIStory</strong><span class="tg">Past, present &amp; future</span></button>
       <button class="era-btn" type="button" data-era="botdf" aria-pressed="false"><span class="yr mono">1997</span><strong>Blood on the Dance Floor</strong><span class="tg">History in the mix</span></button>
     </div>
+  </section>
+
+  <!-- Biblioteca: elige el tema que suena en el vinilo -->
+  <section class="library" aria-labelledby="lib-title">
+    <div class="wrap lib-head"><span class="mono accent" id="lib-title">Biblioteca · Pon un disco</span><span class="mono lib-note">Elige un tema y suena en el vinilo</span></div>
+    <div class="wrap lib-grid" id="lib-strip"></div>
   </section>
 
   <!-- Megamix -->
@@ -461,7 +498,6 @@ try{var saved=localStorage.getItem("jd-era");if(saved&&document.querySelector('.
 
 /* ===== Soundtrack (vinilo + botón flotante) ===== */
 var soundtrack=document.getElementById("site-soundtrack"),soundBtn=document.getElementById("soundtrack-toggle"),soundName=document.getElementById("sound-name");
-var deck=document.getElementById("deck"),record=document.getElementById("record"),hint=document.getElementById("hint");
 var soundEnabled=false,bgVolume=0.24,duckVolume=0.055;
 var tracks=["Velvet_Steps_on_Satin_Floor.mp3","Midnight_Velvet_Strut.mp3"],ti=0;
 soundtrack.volume=bgVolume;soundtrack.src=tracks[ti];
@@ -470,19 +506,20 @@ function setUI(on,text){
   soundEnabled=on;soundName.textContent=text;
   var label=on?"Pausar soundtrack del sitio":"Activar soundtrack del sitio";
   soundBtn.setAttribute("aria-pressed",on?"true":"false");soundBtn.setAttribute("aria-label",label);
-  record.setAttribute("aria-label",label);
-  deck.classList.toggle("playing",on);hint.textContent=on?"Sonando":"Toca el vinilo";
 }
-function play(){soundtrack.play().then(function(){setUI(true,trackName())}).catch(function(){setUI(false,"Toca para activar")})}
+function play(){soundtrack.volume=busy()?duckVolume:bgVolume;soundtrack.play().then(function(){setUI(true,trackName())}).catch(function(){setUI(false,"Toca para activar")})}
 function toggle(){if(!soundEnabled)play();else{soundtrack.pause();setUI(false,"Soundtrack OFF")}}
-soundBtn.addEventListener("click",toggle);record.addEventListener("click",toggle);
-soundtrack.addEventListener("ended",function(){if(!soundEnabled)return;ti=(ti+1)%tracks.length;soundtrack.src=tracks[ti];soundtrack.volume=bgVolume;play()});
+soundBtn.addEventListener("click",toggle);
+soundtrack.addEventListener("ended",function(){if(!soundEnabled)return;ti=(ti+1)%tracks.length;soundtrack.src=tracks[ti];play()});
 
 /* ===== Reproductor ===== */
 var modal=document.getElementById("modal"),video=document.getElementById("m-video"),audio=document.getElementById("m-audio-el"),box=document.getElementById("m-audio"),art=document.getElementById("m-art");
 var lastFocus=null;
+var vp=document.getElementById("v-player");
+/* ¿Está sonando algún tema (vinilo o reproductor)? -> la música de fondo baja */
+function busy(){return !vp.paused||!video.paused||!audio.paused}
 function duck(){if(soundEnabled)soundtrack.volume=duckVolume}
-function restore(){if(soundEnabled)soundtrack.volume=bgVolume}
+function restore(){if(soundEnabled&&!busy())soundtrack.volume=bgVolume}
 [video,audio].forEach(function(p){p.addEventListener("play",duck);p.addEventListener("pause",restore);p.addEventListener("ended",restore)});
 function isOpen(){return modal.classList.contains("open")}
 function close(){
@@ -494,6 +531,7 @@ function close(){
 }
 function open(m,trigger){
   lastFocus=trigger||document.activeElement;
+  vp.pause();
   document.getElementById("m-title").textContent=m.title;
   document.getElementById("m-desc").textContent=m.desc||"";
   video.style.display="none";box.classList.remove("on");
@@ -517,6 +555,38 @@ document.addEventListener("keydown",function(e){
     else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault()}
   }
 });
+
+/* ===== Vinilo + biblioteca ===== */
+var deck=document.getElementById("deck"),record=document.getElementById("record"),hint=document.getElementById("hint");
+var vLabel=document.getElementById("v-label"),vArt=document.getElementById("v-art"),vTime=document.getElementById("v-time"),vBar=document.getElementById("v-bar");
+var lib=[];mixes.forEach(function(m,i){if(m.audio||m.video)lib.push(i)});   // solo temas publicados
+var cur=-1,strip=document.getElementById("lib-strip");
+strip.style.gridTemplateColumns="repeat("+lib.length+",1fr)";
+strip.innerHTML=lib.map(function(mi,k){
+  var m=mixes[mi];
+  return '<button class="era-btn lib-btn" type="button" data-k="'+k+'" aria-pressed="false">'+
+    '<span class="yr mono">'+pad(k+1)+' · '+(m.audio?"Audio":"Video")+'<span class="lib-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>'+
+    '<span class="lib-row"><img src="'+file(m.cover)+'" alt="" loading="lazy"><span><strong>'+esc(m.title)+'</strong>'+(m.desc?'<span class="tg">'+esc(m.desc)+'</span>':'')+'</span></span></button>';
+}).join("");
+var libBtns=strip.querySelectorAll(".lib-btn");
+function fmt(t){if(!isFinite(t))return "";t=Math.floor(t);return Math.floor(t/60)+":"+pad(t%60)}
+function load(k){
+  cur=k;var m=mixes[lib[k]];
+  vp.src=file(m.audio||m.video);
+  vArt.src=file(m.cover);vLabel.classList.add("has-art");
+  libBtns.forEach(function(b,i){b.setAttribute("aria-pressed",i===k?"true":"false");b.classList.remove("is-playing")});
+  hint.textContent=pad(k+1)+" · "+m.title;vTime.textContent="";vBar.style.width="0";
+  record.setAttribute("aria-label","Reproducir "+m.title);
+}
+function vplay(){vp.play().catch(function(){hint.textContent="No se pudo reproducir"})}
+function vtoggle(){if(vp.paused)vplay();else vp.pause()}
+record.addEventListener("click",function(){if(cur<0)load(0);vtoggle()});
+libBtns.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.k;if(k===cur){vtoggle()}else{load(k);vplay()}})});
+vp.addEventListener("play",function(){deck.classList.add("playing");libBtns[cur].classList.add("is-playing");record.setAttribute("aria-label","Pausar "+mixes[lib[cur]].title);duck()});
+vp.addEventListener("pause",function(){deck.classList.remove("playing");if(cur>=0){libBtns[cur].classList.remove("is-playing");record.setAttribute("aria-label","Reproducir "+mixes[lib[cur]].title)}restore()});
+vp.addEventListener("timeupdate",function(){vTime.textContent=fmt(vp.currentTime)+(isFinite(vp.duration)?" / "+fmt(vp.duration):"");vBar.style.width=(vp.duration?vp.currentTime/vp.duration*100:0)+"%"});
+vp.addEventListener("ended",function(){load((cur+1)%lib.length);vplay()});   // pasa al siguiente tema
+if(lib.length)load(0);
 
 /* ===== Animación al hacer scroll + menú activo ===== */
 var reveals=document.querySelectorAll(".reveal");
