@@ -167,3 +167,7 @@ body[data-glass="soft"] .jd-mobile-dock{background:rgba(20,21,25,.94)}
 @media(prefers-reduced-motion:reduce){
   .jd-search-overlay,.jd-search-panel,.jd-top,.jd-tool{transition:none!important}
 }
+
+
+body.jd-search-open{overflow:hidden}
+@media(max-width:640px){.jd-top{bottom:142px}}
