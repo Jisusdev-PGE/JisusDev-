@@ -1,0 +1,87 @@
+/* JisusDev — Apple-inspired interface refresh.
+   Liquid Glass is limited to navigation and transient controls.
+   Editorial content stays clear and readable, following Apple's HIG. */
+:root{
+  --jd-glass-bg:rgba(30,32,38,.58);
+  --jd-glass-edge:rgba(255,255,255,.22);
+  --jd-glass-shine:rgba(255,255,255,.34);
+  --jd-glass-depth:0 16px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);
+  --jd-glass-blur:30px;
+}
+body[data-era="michael"]{--accent:#e45b62;--accent-ink:#fff;--glow:#e45b6238}
+body[data-era="xscape"]{--accent:#ff914d;--accent-ink:#211108;--glow:#ff914d38}
+body{
+  background:
+    radial-gradient(ellipse at 15% 8%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 36rem),
+    radial-gradient(ellipse at 88% 42%,rgba(112,126,165,.075),transparent 34rem),
+    #090a0d;
+}
+body:before{background:radial-gradient(60% 50% at 70% 0%,var(--glow),transparent 70%),radial-gradient(40% 40% at 0% 100%,#ffffff0b,transparent 70%)}
+.nav{top:10px;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav:after{display:none}
+.nav .wrap{
+  width:min(1160px,calc(100% - 28px));height:64px;padding:0 18px;
+  border:1px solid var(--jd-glass-edge);border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.045) 48%,rgba(255,255,255,.075)),var(--jd-glass-bg);
+  box-shadow:var(--jd-glass-depth);
+  -webkit-backdrop-filter:blur(var(--jd-glass-blur)) saturate(180%);
+  backdrop-filter:blur(var(--jd-glass-blur)) saturate(180%);overflow:hidden;
+}
+.nav .wrap:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--jd-glass-shine),transparent);pointer-events:none}
+.logo-disc{box-shadow:0 0 0 1px #ffffff30,0 0 22px color-mix(in srgb,var(--accent) 25%,transparent)}
+.links{gap:22px}.links a{font-size:10px;letter-spacing:.13em}
+.links a.active:before{width:5px;height:5px;left:-10px}
+.hero{padding-top:88px}
+.hero h1 .big{font-family:var(--sans);font-weight:800;letter-spacing:-.075em;line-height:.92}
+.hero h1 .script{font-size:clamp(48px,7vw,104px);letter-spacing:-.045em}
+.present{letter-spacing:.18em}
+.hero-copy{font-size:clamp(15px,1.35vw,18px);line-height:1.7}
+.btn{letter-spacing:.08em;text-transform:none;font-size:12px}
+.btn.solid{box-shadow:0 8px 28px color-mix(in srgb,var(--accent) 22%,transparent),inset 0 1px 0 #ffffff55}
+.eras{border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;background:linear-gradient(180deg,#ffffff04,transparent)}
+.eras .wrap{grid-template-columns:repeat(5,minmax(0,1fr))}
+.era-btn{padding:26px 18px 24px;border-left:1px solid #ffffff12}
+.era-btn:last-child{border-right:1px solid #ffffff12}
+.era-btn strong{font-family:var(--sans);font-size:clamp(16px,1.65vw,23px);font-weight:700;letter-spacing:-.045em;text-transform:none;line-height:1.15}
+.era-btn .tg{font-family:var(--sans);font-size:11px;font-style:normal;letter-spacing:.015em}
+.era-btn[data-era="dangerous"]{--c:var(--gold)}
+.era-btn[data-era="history"]{--c:var(--silver)}
+.era-btn[data-era="botdf"]{--c:var(--red)}
+.era-btn[data-era="michael"]{--c:#e45b62}
+.era-btn[data-era="xscape"]{--c:#ff914d}
+.era-btn[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 13%,transparent),transparent 85%)}
+.era-btn[aria-pressed="true"] strong{color:var(--ink)}
+.era-btn[aria-pressed="true"] .tg{color:var(--muted)}
+.era-btn[aria-pressed="true"] .yr{color:var(--c)}
+.side{border-radius:28px;border-color:#ffffff1c;background:linear-gradient(125deg,#191a20,#101116 58%,color-mix(in srgb,var(--accent) 9%,#101116))}
+.track{border-color:#ffffff12}.track:hover{background:#ffffff08}
+.t-art{border-radius:15px}.game{border-color:#ffffff12}
+.game:first-child{border-top-left-radius:20px}.game:last-child{border-bottom-right-radius:20px}
+.sound,.jd-tool,.jd-search-panel,.jd-mobile-dock,.jd-top,.dialog{border-color:var(--jd-glass-edge)!important;box-shadow:var(--jd-glass-depth)!important}
+.sound,.jd-tool,.jd-mobile-dock,.jd-top{
+  background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.035)),var(--jd-glass-bg)!important;
+  -webkit-backdrop-filter:blur(var(--jd-glass-blur)) saturate(180%)!important;
+  backdrop-filter:blur(var(--jd-glass-blur)) saturate(180%)!important;
+}
+.jd-search-panel,.dialog{background:rgba(22,24,30,.88)!important;-webkit-backdrop-filter:blur(34px) saturate(170%)!important;backdrop-filter:blur(34px) saturate(170%)!important}
+.jd-tool{border-radius:15px}.jd-mobile-dock{border-radius:24px}.jd-mobile-dock a{border-radius:17px}.jd-top{border-radius:16px}
+.sound{isolation:isolate}
+.sound:after,.jd-tool:after{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(180deg,#ffffff12,transparent 42%);pointer-events:none;z-index:0}
+.sound>*{z-index:1}
+.footer-big{letter-spacing:-.06em}
+:focus-visible{outline-offset:4px}
+@media(max-width:900px){.eras .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-top:58px}}
+@media(max-width:640px){
+  .nav{top:7px}.nav .wrap{height:58px;padding:0 13px;border-radius:20px}
+  .hero{padding-top:44px}.hero h1 .big{font-size:clamp(56px,15vw,88px)}
+  .eras{overflow:hidden}
+  .eras .wrap{display:grid!important;grid-auto-flow:column;grid-auto-columns:155px;grid-template-columns:none!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:2px;scrollbar-width:none}
+  .eras .wrap::-webkit-scrollbar{display:none}
+  .era-btn{scroll-snap-align:start;padding:19px 14px;border-bottom:0;border-right:1px solid #ffffff12!important}
+  .era-btn:last-child{border-right:0!important}.era-btn strong{font-size:18px}.era-btn .tg{font-size:10px}
+  .side{border-radius:22px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .nav .wrap,.sound,.jd-tool,.jd-mobile-dock,.jd-top,.jd-search-panel,.dialog{background:rgba(20,22,28,.97)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){.nav .wrap,.era-btn,.jd-tool{transition:none!important}}

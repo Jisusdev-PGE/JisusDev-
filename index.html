@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0908">
-<meta name="description" content="JisusDev Music Studios presenta Three Eras. One Groove. Una experiencia megamix inspirada en Dangerous, HIStory y Blood on the Dance Floor.">
+<meta name="description" content="JisusDev Music Studios presenta Five Eras. One Groove. Un recorrido musical por cinco eras de Michael Jackson.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Three Eras. One Groove. · JisusDev Music Studios">
-<meta property="og:description" content="Una experiencia megamix inspirada en Dangerous, HIStory y Blood on the Dance Floor. Remixes, música y juegos de JisusDev.">
+<meta property="og:title" content="Five Eras. One Groove. · JisusDev Music Studios">
+<meta property="og:description" content="Una experiencia megamix por cinco eras de Michael Jackson. Remixes, música y juegos de JisusDev.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-<title>Three Eras. One Groove. · JisusDev Music Studios</title>
+<title>Five Eras. One Groove. · JisusDev Music Studios</title>
 <style>
 /* =========================================================
    JisusDev Music Studios — "Vinyl" redesign
@@ -304,6 +304,7 @@ img{max-width:100%;display:block}
 }
 </style>
 <link rel="stylesheet" href="liquid-glass.css?v=1.0.0">
+<link rel="stylesheet" href="apple-refresh.css?v=1.0.0">
 </head>
 <body data-era="dangerous">
 <a class="skip" href="#top">Saltar al contenido</a>
@@ -324,16 +325,16 @@ img{max-width:100%;display:block}
   <section class="wrap hero">
     <div>
       <div class="mono present"><b>Michael Jackson &amp; JisusDev</b> presents:</div>
-      <h1><span class="big">Three Eras</span><span class="script">One Groove.</span></h1>
+      <h1><span class="big">Five Eras</span><span class="script">One Groove.</span></h1>
       <div class="hero-meta mono"><span class="accent">A Danceable Megamix</span><span>Pancho Music Studios</span><span>Party Mix Session 1</span></div>
-      <p class="hero-copy">Tres épocas. Tres identidades musicales. Un solo groove. Un recorrido por Dangerous, HIStory y Blood on the Dance Floor.</p>
+      <p class="hero-copy">Cinco épocas. Cinco identidades musicales. Un solo groove. Un recorrido por Dangerous, HIStory, Blood on the Dance Floor, Michael y Xscape.</p>
       <div class="hero-actions"><a class="btn solid" href="#session">Explore the session</a><a class="btn" href="#music">Browse music</a></div>
     </div>
 
     <div class="deck" id="deck">
       <div class="sleeve" aria-hidden="true">
         <div class="s-top mono"><span>JisusDev</span><span>Session 1</span></div>
-        <div class="s-title">Three Eras<em>One Groove.</em></div>
+        <div class="s-title">Five Eras<em>One Groove.</em></div>
       </div>
       <button class="record" id="record" type="button" aria-label="Reproducir el tema seleccionado">
         <span class="spin"><span class="label" id="v-label"><img id="v-art" alt=""><span class="label-txt"><b>JD</b><small>Party Mix · S1</small></span></span></span>
@@ -352,6 +353,8 @@ img{max-width:100%;display:block}
       <button class="era-btn" type="button" data-era="dangerous" aria-pressed="true"><span class="yr mono">1991</span><strong>Dangerous</strong><span class="tg">The golden era</span></button>
       <button class="era-btn" type="button" data-era="history" aria-pressed="false"><span class="yr mono">1995</span><strong>HIStory</strong><span class="tg">Past, present &amp; future</span></button>
       <button class="era-btn" type="button" data-era="botdf" aria-pressed="false"><span class="yr mono">1997</span><strong>Blood on the Dance Floor</strong><span class="tg">History in the mix</span></button>
+      <button class="era-btn" type="button" data-era="michael" aria-pressed="false"><span class="yr mono">2010</span><strong>Michael</strong><span class="tg">The posthumous era</span></button>
+      <button class="era-btn" type="button" data-era="xscape" aria-pressed="false"><span class="yr mono">2014</span><strong>Xscape</strong><span class="tg">Reimagined classics</span></button>
     </div>
   </section>
 
@@ -461,7 +464,7 @@ function file(s){return encodeURI(s).replace(/'/g,"%27")}
 function pad(n){return (n<10?"0":"")+n}
 
 /* ===== Ticker ===== */
-var tk="Three Eras · One Groove · Dangerous 1991 · HIStory 1995 · Blood on the Dance Floor 1997 · Party Mix Session 1 · JisusDev Music Studios · Fan-made · ";
+var tk="Five Eras · One Groove · Dangerous 1991 · HIStory 1995 · Blood on the Dance Floor 1997 · Michael 2010 · Xscape 2014 · Party Mix Session 1 · JisusDev Music Studios · Fan-made · ";
 document.getElementById("ticker").innerHTML='<span>'+esc(tk+tk)+'</span><span>'+esc(tk+tk)+'</span>';
 
 /* ===== Tracklist ===== */
